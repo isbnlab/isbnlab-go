@@ -100,6 +100,39 @@ paths:
       summary: Look up an author by id.
       tags:
       - Authors
+  /api/batch/book:
+    post:
+      operationId: getBooksByIsbns
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookBatchRequest"
+        description: "ISBN-10s or ISBN-13s. Standard allows 25, Pro 100 and Business\
+          \ 500. Each ISBN counts as one call."
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Book"
+                type: array
+          description: "The books found, in the order asked."
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "429":
+          description: Too Many Requests
+      summary: Look up several books at once by ISBN-10 or ISBN-13 (Standard and above).
+        Each ISBN counts as one call.
+      tags:
+      - Books
   /api/book/asin/{asin}:
     get:
       operationId: getBookByAsin
@@ -1252,6 +1285,31 @@ components:
           nullable: true
           readOnly: true
           type: integer
+      type: object
+    BookBatchRequest:
+      example:
+        isbns:
+        - isbns
+        - isbns
+        include:
+        - include
+        - include
+      properties:
+        isbns:
+          description: "ISBN-10s or ISBN-13s, hyphens allowed. Up to 25 on Standard,\
+            \ 100 on Pro and 500 on Business; the API refuses more with a 400."
+          items:
+            type: string
+          minItems: 1
+          type: array
+        include:
+          description: Fields left out by default. Add "otherEditions" to get each
+            book's other editions (Pro and above).
+          items:
+            type: string
+          type: array
+      required:
+      - isbns
       type: object
     BookCover:
       example:

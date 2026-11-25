@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**GetBookByIsbn**](BooksAPI.md#GetBookByIsbn) | **Get** /api/book/isbn/{isbn} | Look up a book by ISBN-10 or ISBN-13.
 [**GetBookCoverByAsin**](BooksAPI.md#GetBookCoverByAsin) | **Get** /api/book/cover/asin/{asin} | Get the cover image URLs for a book by ASIN.
 [**GetBookCoverByIsbn**](BooksAPI.md#GetBookCoverByIsbn) | **Get** /api/book/cover/isbn/{isbn} | Get the cover image URLs for a book by ISBN.
+[**GetBooksByIsbns**](BooksAPI.md#GetBooksByIsbns) | **Post** /api/batch/book | Look up several books at once by ISBN-10 or ISBN-13 (Standard and above). Each ISBN counts as one call.
 [**GetEditionsByAsin**](BooksAPI.md#GetEditionsByAsin) | **Get** /api/editions/asin/{asin} | Get every other edition of a book by ASIN.
 [**GetEditionsByIsbn**](BooksAPI.md#GetEditionsByIsbn) | **Get** /api/editions/isbn/{isbn} | Get every other edition of a book by ISBN.
 [**SearchBooks**](BooksAPI.md#SearchBooks) | **Get** /api/search/book/{query} | Search books by title, subtitle, author or ISBN.
@@ -348,6 +349,70 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetBooksByIsbns
+
+> []Book GetBooksByIsbns(ctx).BookBatchRequest(bookBatchRequest).Execute()
+
+Look up several books at once by ISBN-10 or ISBN-13 (Standard and above). Each ISBN counts as one call.
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/isbnlab/isbnlab-go"
+)
+
+func main() {
+	bookBatchRequest := *openapiclient.NewBookBatchRequest([]string{"Isbns_example"}) // BookBatchRequest | ISBN-10s or ISBN-13s. Standard allows 25, Pro 100 and Business 500. Each ISBN counts as one call.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BooksAPI.GetBooksByIsbns(context.Background()).BookBatchRequest(bookBatchRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BooksAPI.GetBooksByIsbns``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetBooksByIsbns`: []Book
+	fmt.Fprintf(os.Stdout, "Response from `BooksAPI.GetBooksByIsbns`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetBooksByIsbnsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **bookBatchRequest** | [**BookBatchRequest**](BookBatchRequest.md) | ISBN-10s or ISBN-13s. Standard allows 25, Pro 100 and Business 500. Each ISBN counts as one call. | 
+
+### Return type
+
+[**[]Book**](Book.md)
+
+### Authorization
+
+[Token](../README.md#Token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

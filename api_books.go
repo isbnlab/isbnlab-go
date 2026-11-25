@@ -603,6 +603,116 @@ func (a *BooksAPIService) GetBookCoverByIsbnExecute(r ApiGetBookCoverByIsbnReque
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiGetBooksByIsbnsRequest struct {
+	ctx              context.Context
+	ApiService       *BooksAPIService
+	bookBatchRequest *BookBatchRequest
+}
+
+// ISBN-10s or ISBN-13s. Standard allows 25, Pro 100 and Business 500. Each ISBN counts as one call.
+func (r ApiGetBooksByIsbnsRequest) BookBatchRequest(bookBatchRequest BookBatchRequest) ApiGetBooksByIsbnsRequest {
+	r.bookBatchRequest = &bookBatchRequest
+	return r
+}
+
+func (r ApiGetBooksByIsbnsRequest) Execute() ([]Book, *http.Response, error) {
+	return r.ApiService.GetBooksByIsbnsExecute(r)
+}
+
+/*
+GetBooksByIsbns Look up several books at once by ISBN-10 or ISBN-13 (Standard and above). Each ISBN counts as one call.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiGetBooksByIsbnsRequest
+*/
+func (a *BooksAPIService) GetBooksByIsbns(ctx context.Context) ApiGetBooksByIsbnsRequest {
+	return ApiGetBooksByIsbnsRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return []Book
+func (a *BooksAPIService) GetBooksByIsbnsExecute(r ApiGetBooksByIsbnsRequest) ([]Book, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []Book
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BooksAPIService.GetBooksByIsbns")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/batch/book"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.bookBatchRequest == nil {
+		return localVarReturnValue, nil, reportError("bookBatchRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.bookBatchRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGetEditionsByAsinRequest struct {
 	ctx        context.Context
 	ApiService *BooksAPIService

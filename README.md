@@ -74,6 +74,25 @@ if err != nil {
 fmt.Println(author.GetBio())
 ```
 
+### Several books at once
+
+`GetBooksByIsbns` looks up several ISBN-10s or ISBN-13s in one request: up to 25 on Standard, 100 on Pro and 500 on Business. Each ISBN counts as one call toward your daily limit.
+
+```go
+request := isbnlab.NewBookBatchRequest([]string{"9780765302304", "0-7653-1756-7"})
+found, _, err := client.BooksAPI.GetBooksByIsbns(ctx).BookBatchRequest(*request).Execute()
+if err != nil {
+	log.Fatal(err)
+}
+for _, book := range found {
+	fmt.Println(book.GetIsbn13(), book.GetTitle())
+}
+```
+
+The books come back in the order asked, once each, and an ISBN the catalog lacks is left out, so match results by ISBN rather than by position. One invalid ISBN, or more ISBNs than your plan allows, refuses the whole request with a 400; the Free plan gets a 403.
+
+`otherEditions` is empty in a batch unless the request includes it (`SetInclude([]string{"otherEditions"})`), which needs Pro or above; `otherEditionsCount` is always set. With it, a large batch of popular books can run to tens of megabytes.
+
 ### Fields that depend on your plan
 
 A book lookup lists the other editions (`GetOtherEditions()`, `GetPreviousEdition()`, `GetNextEdition()`) on the Pro plan. On the Free and Standard plans those fields are empty, `GetOtherEditionsCount()` still gives the number of other editions, and two response headers name what was left out: `X-Plan-Restricted-Fields` lists the fields and `X-Plan-Upgrade` links to the plans. `isbnlab.IsRestricted`, `isbnlab.RestrictedFields` and `isbnlab.UpgradeURL` read them from the `*http.Response`:
@@ -133,6 +152,7 @@ if err != nil {
 | `BooksAPI` | `GetBookByIsbn`, `GetBookByAsin`, `GetBookById` | Free |
 | `IsbnAPI` | `ParseIsbn`, `Isbn10ToIsbn13`, `Isbn13ToIsbn10`, `IsbnToEan`, `EanToIsbn`, `IsbnToAsin`, `AsinToIsbn` | Free |
 | `BooksAPI` | `GetBookCoverByIsbn`, `GetBookCoverByAsin` | Standard |
+| `BooksAPI` | `GetBooksByIsbns`: up to 25 ISBNs on Standard, 100 on Pro, 500 on Business | Standard |
 | `AuthorsAPI` | `GetAuthor`, `FindAuthor` | Standard |
 | `PublishersAPI` | `GetPublisher`, `FindPublisher`, `GetPublishersByPrefix` | Standard |
 | `SubjectsAPI` | `GetSubject`, `FindSubject` | Standard |

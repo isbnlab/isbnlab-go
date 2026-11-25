@@ -6,10 +6,13 @@ package isbnlab_test
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"reflect"
 	"slices"
 	"testing"
 
@@ -17,7 +20,8 @@ import (
 )
 
 type recorded struct {
-	path, query, auth, accept string
+	method, path, query, auth, accept, contentType string
+	body                                           []byte
 }
 
 // newClient returns a client whose requests go to a test server that answers
@@ -41,6 +45,8 @@ func newClientWithHeaders(t *testing.T, status int, fixture, rawBody string, hea
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		rec.path, rec.query = r.URL.EscapedPath(), r.URL.RawQuery
 		rec.auth, rec.accept = r.Header.Get("Authorization"), r.Header.Get("Accept")
+		rec.method, rec.contentType = r.Method, r.Header.Get("Content-Type")
+		rec.body, _ = io.ReadAll(r.Body)
 		w.Header().Set("Content-Type", "application/json")
 		for name, value := range headers {
 			w.Header()[name] = []string{value}
@@ -106,6 +112,72 @@ func TestGetBookByIsbn(t *testing.T) {
 	}
 	if details, ok := book.GetIsbnModelOk(); !ok || details.GetIsbn10() != "0765302306" {
 		t.Errorf("isbnModel = %+v", details)
+	}
+}
+
+func TestGetBooksByIsbnsPostsTheIsbnsAndReturnsTheBooksFound(t *testing.T) {
+	client, ctx, rec := newClient(t, 200, "books-batch.json", "")
+
+	isbns := []string{"9780765302304", "978-0-00-000000-2", "9781234567897"}
+	books, _, err := client.BooksAPI.GetBooksByIsbns(ctx).
+		BookBatchRequest(*isbnlab.NewBookBatchRequest(isbns)).
+		Execute()
+	if err != nil {
+		t.Fatal(err)
+	}
+	expectRequest(t, rec, "/api/batch/book", "")
+	if rec.method != http.MethodPost {
+		t.Errorf("method = %q, want POST", rec.method)
+	}
+	if rec.contentType != "application/json" {
+		t.Errorf("Content-Type = %q", rec.contentType)
+	}
+	var sent map[string]any
+	if err := json.Unmarshal(rec.body, &sent); err != nil {
+		t.Fatal(err)
+	}
+	if want := map[string]any{"isbns": []any{isbns[0], isbns[1], isbns[2]}}; !reflect.DeepEqual(sent, want) {
+		t.Errorf("body = %s", rec.body)
+	}
+
+	// Misses are left out, so match by ISBN, not by position.
+	if len(books) != 2 || books[0].GetIsbn13() != "9780765302304" || books[1].GetIsbn13() != "9780000000002" {
+		t.Fatalf("books = %+v", books)
+	}
+	if books[0].OtherEditions != nil {
+		t.Errorf("otherEditions = %+v, want nil without include", books[0].OtherEditions)
+	}
+	if got := books[0].GetOtherEditionsCount(); got != 2 {
+		t.Errorf("otherEditionsCount = %d", got)
+	}
+}
+
+func TestGetBooksByIsbnsSendsIncludeAndLeavesTheBatchSizeToTheServer(t *testing.T) {
+	client, ctx, rec := newClient(t, 200, "", "[]")
+
+	// Internal tokens may send more than the public 500.
+	isbns := make([]string, 1000)
+	for i := range isbns {
+		isbns[i] = "9780765302304"
+	}
+	request := isbnlab.NewBookBatchRequest(isbns)
+	request.SetInclude([]string{"otherEditions"})
+	books, _, err := client.BooksAPI.GetBooksByIsbns(ctx).BookBatchRequest(*request).Execute()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(books) != 0 {
+		t.Errorf("books = %+v, want none", books)
+	}
+	var sent struct {
+		Isbns   []string `json:"isbns"`
+		Include []string `json:"include"`
+	}
+	if err := json.Unmarshal(rec.body, &sent); err != nil {
+		t.Fatal(err)
+	}
+	if len(sent.Isbns) != 1000 || !slices.Equal(sent.Include, []string{"otherEditions"}) {
+		t.Errorf("body: %d isbns, include %v", len(sent.Isbns), sent.Include)
 	}
 }
 

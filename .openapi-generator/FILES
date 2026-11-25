@@ -11,6 +11,7 @@ docs/Author.md
 docs/AuthorPhoto.md
 docs/AuthorsAPI.md
 docs/Book.md
+docs/BookBatchRequest.md
 docs/BookCover.md
 docs/BookEditions.md
 docs/BooksAPI.md
@@ -39,6 +40,7 @@ docs/SubjectsAPI.md
 model_author.go
 model_author_photo.go
 model_book.go
+model_book_batch_request.go
 model_book_cover.go
 model_book_editions.go
 model_category.go

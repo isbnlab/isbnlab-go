@@ -63,6 +63,20 @@ func Example_planFields() {
 	fmt.Println(cover.GetSizes()[0].GetW400())
 }
 
+func Example_batch() {
+	client := isbnlab.NewAPIClient(isbnlab.NewConfiguration())
+	ctx := context.WithValue(context.Background(), isbnlab.ContextAccessToken, os.Getenv("ISBNLAB_API_TOKEN"))
+
+	request := isbnlab.NewBookBatchRequest([]string{"9780765302304", "0-7653-1756-7"})
+	found, _, err := client.BooksAPI.GetBooksByIsbns(ctx).BookBatchRequest(*request).Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, book := range found {
+		fmt.Println(book.GetIsbn13(), book.GetTitle())
+	}
+}
+
 func Example_errors() {
 	client := isbnlab.NewAPIClient(isbnlab.NewConfiguration())
 	ctx := context.WithValue(context.Background(), isbnlab.ContextAccessToken, os.Getenv("ISBNLAB_API_TOKEN"))
