@@ -576,7 +576,7 @@ import (
 
 func main() {
 	query := "query_example" // string | Search text
-	limit := int64(56) // int64 | Books per page, 1-100. Default 10. (optional) (default to 10)
+	limit := int64(56) // int64 | Books per page, 1-10. Default 10. (optional) (default to 10)
 	page := int64(56) // int64 | Page number, starting at 1. Default 1. (optional) (default to 1)
 	maxResults := int64(56) // int64 | Maximum number of results across all pages. Default 100. (optional) (default to 100)
 
@@ -608,7 +608,7 @@ Other parameters are passed through a pointer to a apiSearchBooksRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **limit** | **int64** | Books per page, 1-100. Default 10. | [default to 10]
+ **limit** | **int64** | Books per page, 1-10. Default 10. | [default to 10]
  **page** | **int64** | Page number, starting at 1. Default 1. | [default to 1]
  **maxResults** | **int64** | Maximum number of results across all pages. Default 100. | [default to 100]
 

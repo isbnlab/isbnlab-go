@@ -157,7 +157,7 @@ if err != nil {
 | `PublishersAPI` | `GetPublisher`, `FindPublisher`, `GetPublishersByPrefix` | Standard |
 | `SubjectsAPI` | `GetSubject`, `FindSubject` | Standard |
 | `GenresAPI` | `GetGenre`, `FindGenre` (name or BISAC code) | Standard |
-| `BooksAPI` | `SearchBooks(ctx, query).Limit(10).Page(1).MaxResults(100)` | Pro |
+| `BooksAPI` | `SearchBooks(ctx, query).Limit(10).Page(1).MaxResults(100)`: up to 10 books a page, as short records (id, ISBNs, work ID, title, authors, covers, link; other fields nil); get full books with `GetBookByIsbn` or `GetBooksByIsbns` | Pro |
 | `BooksAPI` | `GetEditionsByIsbn`, `GetEditionsByAsin` | Pro |
 
 Each method returns a request builder; call `.Execute()` to send it. It returns the result, the `*http.Response` (with the rate-limit headers, such as `X-RateLimit-Remaining`) and an error.

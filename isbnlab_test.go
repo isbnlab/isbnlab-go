@@ -226,6 +226,16 @@ func TestSearchBooksSendsPagingParameters(t *testing.T) {
 	}
 }
 
+func TestSearchBooksLeavesALargeLimitToTheServer(t *testing.T) {
+	// The API clamps limit to its public maximum; the client must not refuse a larger one.
+	client, ctx, rec := newClient(t, 200, "book-search.json", "")
+
+	if _, _, err := client.BooksAPI.SearchBooks(ctx, "gathering storm").Limit(50).Execute(); err != nil {
+		t.Fatal(err)
+	}
+	expectRequest(t, rec, "/api/search/book/gathering%20storm", "limit=50")
+}
+
 func TestBookCoverAndEditions(t *testing.T) {
 	client, ctx, rec := newClient(t, 200, "book-cover.json", "")
 	cover, _, err := client.BooksAPI.GetBookCoverByIsbn(ctx, "9780765302304").Execute()

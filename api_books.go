@@ -3,7 +3,7 @@ ISBNLab API
 
 Book metadata by ISBN: books, editions, covers, authors, publishers, subjects, BISAC genres, and ISBN validation and conversion.
 
-API version: 1.0.0
+API version: 2.1.0
 Contact: hello@isbnlab.com
 */
 
@@ -954,7 +954,7 @@ type ApiSearchBooksRequest struct {
 	maxResults *int64
 }
 
-// Books per page, 1-100. Default 10.
+// Books per page, 1-10. Default 10.
 func (r ApiSearchBooksRequest) Limit(limit int64) ApiSearchBooksRequest {
 	r.limit = &limit
 	return r

@@ -3,7 +3,7 @@ ISBNLab API
 
 Book metadata by ISBN: books, editions, covers, authors, publishers, subjects, BISAC genres, and ISBN validation and conversion.
 
-API version: 1.0.0
+API version: 2.1.0
 Contact: hello@isbnlab.com
 */
 
@@ -93,7 +93,7 @@ type Configuration struct {
 func NewConfiguration() *Configuration {
 	cfg := &Configuration{
 		DefaultHeader: make(map[string]string),
-		UserAgent:     "OpenAPI-Generator/0.3.0/go",
+		UserAgent:     "OpenAPI-Generator/0.4.0/go",
 		Debug:         false,
 		Servers: ServerConfigurations{
 			{

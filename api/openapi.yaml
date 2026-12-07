@@ -8,7 +8,7 @@ info:
     \ subjects, BISAC genres, and ISBN validation and conversion."
   termsOfService: https://www.isbnlab.com/terms-of-use
   title: ISBNLab API
-  version: 1.0.0
+  version: 2.1.0
 externalDocs:
   description: API documentation
   url: https://www.isbnlab.com/api-information
@@ -821,14 +821,13 @@ paths:
         schema:
           type: string
         style: simple
-      - description: "Books per page, 1-100. Default 10."
+      - description: "Books per page, 1-10. Default 10."
         explode: true
         in: query
         name: limit
         required: false
         schema:
           default: 10
-          maximum: 100
           minimum: 1
           type: integer
         style: form
