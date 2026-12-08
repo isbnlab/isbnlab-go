@@ -3,7 +3,7 @@ ISBNLab API
 
 Book metadata by ISBN: books, editions, covers, authors, publishers, subjects, BISAC genres, and ISBN validation and conversion.
 
-API version: 2.1.0
+API version: 2.2.0
 Contact: hello@isbnlab.com
 */
 
@@ -276,7 +276,7 @@ func (r ApiGetPublishersByPrefixRequest) Execute() ([]Publisher, *http.Response,
 GetPublishersByPrefix List the publishers that use an ISBN registrant prefix.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param prefix ISBN registrant prefix, for example 978-0-7653.
+	@param prefix An ISBN registrant prefix such as 978-0-7653, with or without hyphens, or a whole ISBN.
 	@return ApiGetPublishersByPrefixRequest
 */
 func (a *PublishersAPIService) GetPublishersByPrefix(ctx context.Context, prefix string) ApiGetPublishersByPrefixRequest {

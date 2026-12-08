@@ -292,6 +292,9 @@ func TestGetAuthorDecodesPhotos(t *testing.T) {
 	if author.GetName() != "Robert Jordan" {
 		t.Errorf("name = %q", author.GetName())
 	}
+	if author.GetId() != 3705408 {
+		t.Errorf("id = %d", author.GetId())
+	}
 	if birth, ok := author.GetBirthDateOk(); !ok || birth.Year() != 1948 {
 		t.Errorf("birthDate = %v", birth)
 	}
@@ -308,17 +311,17 @@ func TestPublisherSubjectAndGenre(t *testing.T) {
 		t.Fatal(err)
 	}
 	expectRequest(t, rec, "/api/publisher/prefix/978-0-7653", "")
-	if len(publishers) == 0 || publishers[0].GetName() == "" {
+	if len(publishers) == 0 || publishers[0].GetName() == "" || publishers[0].GetId() != 151 {
 		t.Errorf("publishers = %+v", publishers)
 	}
 
 	client, ctx, _ = newClient(t, 200, "subject.json", "")
-	if subject, _, err := client.SubjectsAPI.GetSubject(ctx, "1").Execute(); err != nil || subject.GetName() == "" {
+	if subject, _, err := client.SubjectsAPI.GetSubject(ctx, "1").Execute(); err != nil || subject.GetName() == "" || subject.GetId() != 2604 {
 		t.Errorf("subject = %+v, %v", subject, err)
 	}
 
 	client, ctx, rec = newClient(t, 200, "genre.json", "")
-	if genre, _, err := client.GenresAPI.FindGenre(ctx, "FIC009000").Execute(); err != nil || genre.GetName() == "" {
+	if genre, _, err := client.GenresAPI.FindGenre(ctx, "FIC009000").Execute(); err != nil || genre.GetName() == "" || genre.GetId() != 1495 {
 		t.Errorf("genre = %+v, %v", genre, err)
 	}
 	expectRequest(t, rec, "/api/genre/search/FIC009000", "")

@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Id** | Pointer to **NullableInt64** |  | [optional] [readonly] 
 **BisacCode** | Pointer to **NullableString** |  | [optional] 
 **Name** | Pointer to **NullableString** |  | [optional] 
 **EditionCount** | Pointer to **NullableInt64** |  | [optional] 
@@ -27,6 +28,41 @@ NewGenreWithDefaults instantiates a new Genre object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetId
+
+`func (o *Genre) GetId() int64`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *Genre) GetIdOk() (*int64, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *Genre) SetId(v int64)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *Genre) HasId() bool`
+
+HasId returns a boolean if a field has been set.
+
+### SetIdNil
+
+`func (o *Genre) SetIdNil(b bool)`
+
+ SetIdNil sets the value for Id to be an explicit nil
+
+### UnsetId
+`func (o *Genre) UnsetId()`
+
+UnsetId ensures that no value is present for Id, not even an explicit nil
 ### GetBisacCode
 
 `func (o *Genre) GetBisacCode() string`

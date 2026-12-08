@@ -3,7 +3,7 @@ ISBNLab API
 
 Book metadata by ISBN: books, editions, covers, authors, publishers, subjects, BISAC genres, and ISBN validation and conversion.
 
-API version: 2.1.0
+API version: 2.2.0
 Contact: hello@isbnlab.com
 */
 
@@ -41,7 +41,7 @@ var (
 	queryDescape    = strings.NewReplacer("%5B", "[", "%5D", "]")
 )
 
-// APIClient manages communication with the ISBNLab API API v2.1.0
+// APIClient manages communication with the ISBNLab API API v2.2.0
 // In most cases there should be only one, shared, APIClient.
 type APIClient struct {
 	cfg    *Configuration

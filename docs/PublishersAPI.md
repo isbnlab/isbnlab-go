@@ -165,7 +165,7 @@ import (
 )
 
 func main() {
-	prefix := "prefix_example" // string | ISBN registrant prefix, for example 978-0-7653.
+	prefix := "prefix_example" // string | An ISBN registrant prefix such as 978-0-7653, with or without hyphens, or a whole ISBN.
 	page := int64(56) // int64 | The collection page number (optional) (default to 1)
 
 	configuration := openapiclient.NewConfiguration()
@@ -186,7 +186,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**prefix** | **string** | ISBN registrant prefix, for example 978-0-7653. | 
+**prefix** | **string** | An ISBN registrant prefix such as 978-0-7653, with or without hyphens, or a whole ISBN. | 
 
 ### Other Parameters
 

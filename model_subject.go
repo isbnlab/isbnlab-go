@@ -3,7 +3,7 @@ ISBNLab API
 
 Book metadata by ISBN: books, editions, covers, authors, publishers, subjects, BISAC genres, and ISBN validation and conversion.
 
-API version: 2.1.0
+API version: 2.2.0
 Contact: hello@isbnlab.com
 */
 
@@ -20,6 +20,7 @@ var _ MappedNullable = &Subject{}
 
 // Subject struct for Subject
 type Subject struct {
+	Id                   NullableInt64  `json:"id,omitempty"`
 	Name                 NullableString `json:"name,omitempty"`
 	Identifier           NullableString `json:"identifier,omitempty"`
 	Slug                 NullableString `json:"slug,omitempty"`
@@ -45,6 +46,49 @@ func NewSubject() *Subject {
 func NewSubjectWithDefaults() *Subject {
 	this := Subject{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Subject) GetId() int64 {
+	if o == nil || IsNil(o.Id.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.Id.Get()
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Subject) GetIdOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Id.Get(), o.Id.IsSet()
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *Subject) HasId() bool {
+	if o != nil && o.Id.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given NullableInt64 and assigns it to the Id field.
+func (o *Subject) SetId(v int64) {
+	o.Id.Set(&v)
+}
+
+// SetIdNil sets the value for Id to be an explicit nil
+func (o *Subject) SetIdNil() {
+	o.Id.Set(nil)
+}
+
+// UnsetId ensures that no value is present for Id, not even an explicit nil
+func (o *Subject) UnsetId() {
+	o.Id.Unset()
 }
 
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -272,6 +316,9 @@ func (o Subject) MarshalJSON() ([]byte, error) {
 
 func (o Subject) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.Id.IsSet() {
+		toSerialize["id"] = o.Id.Get()
+	}
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()
 	}
@@ -309,6 +356,7 @@ func (o *Subject) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "identifier")
 		delete(additionalProperties, "slug")

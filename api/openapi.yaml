@@ -8,7 +8,7 @@ info:
     \ subjects, BISAC genres, and ISBN validation and conversion."
   termsOfService: https://www.isbnlab.com/terms-of-use
   title: ISBNLab API
-  version: 2.1.0
+  version: 2.2.0
 externalDocs:
   description: API documentation
   url: https://www.isbnlab.com/api-information
@@ -697,7 +697,8 @@ paths:
     get:
       operationId: getPublishersByPrefix
       parameters:
-      - description: "ISBN registrant prefix, for example 978-0-7653."
+      - description: "An ISBN registrant prefix such as 978-0-7653, with or without\
+          \ hyphens, or a whole ISBN."
         explode: false
         in: path
         name: prefix
@@ -957,22 +958,27 @@ components:
         name: name
         deathDate: 2000-01-23T04:56:07.000+00:00
         bio: bio
+        id: 0
         birthDate: 2000-01-23T04:56:07.000+00:00
         photos:
         - license: license
-          width: 0
+          width: 6
           credit: credit
           url: url
           license_url: license_url
-          height: 6
+          height: 1
         - license: license
-          width: 0
+          width: 6
           credit: credit
           url: url
           license_url: license_url
-          height: 6
+          height: 1
         slug: slug
       properties:
+        id:
+          nullable: true
+          readOnly: true
+          type: integer
         name:
           nullable: true
           type: string
@@ -1004,11 +1010,11 @@ components:
     AuthorPhoto:
       example:
         license: license
-        width: 0
+        width: 6
         credit: credit
         url: url
         license_url: license_url
-        height: 6
+        height: 1
       properties:
         url:
           nullable: true
@@ -1497,10 +1503,15 @@ components:
       type: object
     Genre:
       example:
-        editionCount: 0
+        editionCount: 6
         bisacCode: bisacCode
         name: name
+        id: 0
       properties:
+        id:
+          nullable: true
+          readOnly: true
+          type: integer
         bisacCode:
           nullable: true
           type: string
@@ -1604,11 +1615,16 @@ components:
       example:
         country: country
         prefix: prefix
-        editionCount: 0
+        editionCount: 6
         name: name
+        id: 0
         url: url
         slug: slug
       properties:
+        id:
+          nullable: true
+          readOnly: true
+          type: integer
         name:
           nullable: true
           type: string
@@ -1763,10 +1779,15 @@ components:
       example:
         firstChar: firstChar
         identifier: identifier
-        editionCount: 0
+        editionCount: 6
         name: name
+        id: 0
         slug: slug
       properties:
+        id:
+          nullable: true
+          readOnly: true
+          type: integer
         name:
           nullable: true
           type: string
