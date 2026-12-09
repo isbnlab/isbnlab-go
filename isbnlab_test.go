@@ -311,7 +311,7 @@ func TestPublisherSubjectAndGenre(t *testing.T) {
 		t.Fatal(err)
 	}
 	expectRequest(t, rec, "/api/publisher/prefix/978-0-7653", "")
-	if len(publishers) == 0 || publishers[0].GetName() == "" || publishers[0].GetId() != 151 {
+	if len(publishers) == 0 || publishers[0].GetName() == "" || publishers[0].GetId() != 5569 || publishers[0].GetPrefix() != "978-0-7653" {
 		t.Errorf("publishers = %+v", publishers)
 	}
 

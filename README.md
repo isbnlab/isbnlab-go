@@ -168,7 +168,7 @@ Reference for every method and model: [docs/](docs/). Field-by-field documentati
 
 ## Development
 
-The `api_*.go`, `model_*.go`, `client.go`, `configuration.go`, `response.go` and `utils.go` files and `docs/` are generated from the API's [OpenAPI document](https://www.isbnlab.com/api/docs.jsonopenapi) with [OpenAPI Generator](https://openapi-generator.tech/), so changes to them are made in the generator and arrive with the next release; please open an issue rather than a pull request for those files. `README.md`, `errors.go`, `plan.go`, `go.mod` and the tests are maintained by hand; `example_test.go` holds this README's examples, so `go test` checks they compile.
+The `api_*.go`, `model_*.go`, `client.go`, `configuration.go`, `response.go` and `utils.go` files and `docs/` are generated from the API's [OpenAPI document](https://www.isbnlab.com/api/docs.jsonopenapi) with [OpenAPI Generator](https://openapi-generator.tech/), so changes to them are made in the generator and arrive with the next release; please open an issue rather than a pull request for those files. `README.md`, `CHANGELOG.md`, `errors.go`, `plan.go`, `go.mod` and the tests are maintained by hand; `example_test.go` holds this README's examples, so `go test` checks they compile.
 
 ```bash
 go vet ./...
