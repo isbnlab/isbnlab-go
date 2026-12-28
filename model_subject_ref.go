@@ -3,7 +3,7 @@ ISBNLab API
 
 Book metadata by ISBN: books, editions, covers, authors, publishers, subjects, BISAC genres, and ISBN validation and conversion.
 
-API version: 2.2.0
+API version: 2.3.0
 Contact: hello@isbnlab.com
 */
 

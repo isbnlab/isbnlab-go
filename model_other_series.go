@@ -3,7 +3,7 @@ ISBNLab API
 
 Book metadata by ISBN: books, editions, covers, authors, publishers, subjects, BISAC genres, and ISBN validation and conversion.
 
-API version: 2.2.0
+API version: 2.3.0
 Contact: hello@isbnlab.com
 */
 
@@ -27,6 +27,8 @@ type OtherSeries struct {
 	Number               NullableInt64        `json:"number,omitempty"`
 	Kind                 NullableString       `json:"kind,omitempty"`
 	Parent               NullableSeriesParent `json:"parent,omitempty"`
+	PreviousBook         NullableSeriesBook   `json:"previousBook,omitempty"`
+	NextBook             NullableSeriesBook   `json:"nextBook,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -350,6 +352,92 @@ func (o *OtherSeries) UnsetParent() {
 	o.Parent.Unset()
 }
 
+// GetPreviousBook returns the PreviousBook field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OtherSeries) GetPreviousBook() SeriesBook {
+	if o == nil || IsNil(o.PreviousBook.Get()) {
+		var ret SeriesBook
+		return ret
+	}
+	return *o.PreviousBook.Get()
+}
+
+// GetPreviousBookOk returns a tuple with the PreviousBook field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OtherSeries) GetPreviousBookOk() (*SeriesBook, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PreviousBook.Get(), o.PreviousBook.IsSet()
+}
+
+// HasPreviousBook returns a boolean if a field has been set.
+func (o *OtherSeries) HasPreviousBook() bool {
+	if o != nil && o.PreviousBook.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPreviousBook gets a reference to the given NullableSeriesBook and assigns it to the PreviousBook field.
+func (o *OtherSeries) SetPreviousBook(v SeriesBook) {
+	o.PreviousBook.Set(&v)
+}
+
+// SetPreviousBookNil sets the value for PreviousBook to be an explicit nil
+func (o *OtherSeries) SetPreviousBookNil() {
+	o.PreviousBook.Set(nil)
+}
+
+// UnsetPreviousBook ensures that no value is present for PreviousBook, not even an explicit nil
+func (o *OtherSeries) UnsetPreviousBook() {
+	o.PreviousBook.Unset()
+}
+
+// GetNextBook returns the NextBook field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OtherSeries) GetNextBook() SeriesBook {
+	if o == nil || IsNil(o.NextBook.Get()) {
+		var ret SeriesBook
+		return ret
+	}
+	return *o.NextBook.Get()
+}
+
+// GetNextBookOk returns a tuple with the NextBook field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OtherSeries) GetNextBookOk() (*SeriesBook, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NextBook.Get(), o.NextBook.IsSet()
+}
+
+// HasNextBook returns a boolean if a field has been set.
+func (o *OtherSeries) HasNextBook() bool {
+	if o != nil && o.NextBook.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNextBook gets a reference to the given NullableSeriesBook and assigns it to the NextBook field.
+func (o *OtherSeries) SetNextBook(v SeriesBook) {
+	o.NextBook.Set(&v)
+}
+
+// SetNextBookNil sets the value for NextBook to be an explicit nil
+func (o *OtherSeries) SetNextBookNil() {
+	o.NextBook.Set(nil)
+}
+
+// UnsetNextBook ensures that no value is present for NextBook, not even an explicit nil
+func (o *OtherSeries) UnsetNextBook() {
+	o.NextBook.Unset()
+}
+
 func (o OtherSeries) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -381,6 +469,12 @@ func (o OtherSeries) ToMap() (map[string]interface{}, error) {
 	if o.Parent.IsSet() {
 		toSerialize["parent"] = o.Parent.Get()
 	}
+	if o.PreviousBook.IsSet() {
+		toSerialize["previousBook"] = o.PreviousBook.Get()
+	}
+	if o.NextBook.IsSet() {
+		toSerialize["nextBook"] = o.NextBook.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -410,6 +504,8 @@ func (o *OtherSeries) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "number")
 		delete(additionalProperties, "kind")
 		delete(additionalProperties, "parent")
+		delete(additionalProperties, "previousBook")
+		delete(additionalProperties, "nextBook")
 		o.AdditionalProperties = additionalProperties
 	}
 

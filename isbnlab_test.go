@@ -115,6 +115,31 @@ func TestGetBookByIsbn(t *testing.T) {
 	}
 }
 
+func TestOtherSeriesCarryTheirPreviousAndNextBook(t *testing.T) {
+	client, ctx, _ := newClient(t, 200, "book.json", "")
+
+	book, _, err := client.BooksAPI.GetBookByIsbn(ctx, "9780765302304").Execute()
+	if err != nil {
+		t.Fatal(err)
+	}
+	series := book.GetSeries()
+	others := series.GetOtherSeries()
+	if len(others) != 2 {
+		t.Fatalf("otherSeries has %d entries, want 2", len(others))
+	}
+	previous := others[0].GetPreviousBook()
+	if previous.GetIsbn13() != "9780312873073" || previous.GetNumber() != 17 {
+		t.Errorf("previousBook = %+v", previous)
+	}
+	if next, set := others[0].GetNextBookOk(); !set || next != nil {
+		t.Errorf("nextBook = %+v, %v, want an explicit null", next, set)
+	}
+	// Older records leave both out.
+	if others[1].HasPreviousBook() || others[1].HasNextBook() {
+		t.Error("the companion series should have no previousBook or nextBook")
+	}
+}
+
 func TestGetBooksByIsbnsPostsTheIsbnsAndReturnsTheBooksFound(t *testing.T) {
 	client, ctx, rec := newClient(t, 200, "books-batch.json", "")
 

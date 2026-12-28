@@ -8,7 +8,7 @@ info:
     \ subjects, BISAC genres, and ISBN validation and conversion."
   termsOfService: https://www.isbnlab.com/terms-of-use
   title: ISBNLab API
-  version: 2.2.0
+  version: 2.3.0
 externalDocs:
   description: API documentation
   url: https://www.isbnlab.com/api-information
@@ -1609,6 +1609,14 @@ components:
         parent:
           allOf:
           - $ref: "#/components/schemas/SeriesParent"
+          nullable: true
+        previousBook:
+          allOf:
+          - $ref: "#/components/schemas/SeriesBook"
+          nullable: true
+        nextBook:
+          allOf:
+          - $ref: "#/components/schemas/SeriesBook"
           nullable: true
       type: object
     Publisher:

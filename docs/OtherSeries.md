@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **Number** | Pointer to **NullableInt64** |  | [optional] 
 **Kind** | Pointer to **NullableString** |  | [optional] 
 **Parent** | Pointer to [**NullableSeriesParent**](SeriesParent.md) |  | [optional] 
+**PreviousBook** | Pointer to [**NullableSeriesBook**](SeriesBook.md) |  | [optional] 
+**NextBook** | Pointer to [**NullableSeriesBook**](SeriesBook.md) |  | [optional] 
 
 ## Methods
 
@@ -276,6 +278,76 @@ HasParent returns a boolean if a field has been set.
 `func (o *OtherSeries) UnsetParent()`
 
 UnsetParent ensures that no value is present for Parent, not even an explicit nil
+### GetPreviousBook
+
+`func (o *OtherSeries) GetPreviousBook() SeriesBook`
+
+GetPreviousBook returns the PreviousBook field if non-nil, zero value otherwise.
+
+### GetPreviousBookOk
+
+`func (o *OtherSeries) GetPreviousBookOk() (*SeriesBook, bool)`
+
+GetPreviousBookOk returns a tuple with the PreviousBook field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPreviousBook
+
+`func (o *OtherSeries) SetPreviousBook(v SeriesBook)`
+
+SetPreviousBook sets PreviousBook field to given value.
+
+### HasPreviousBook
+
+`func (o *OtherSeries) HasPreviousBook() bool`
+
+HasPreviousBook returns a boolean if a field has been set.
+
+### SetPreviousBookNil
+
+`func (o *OtherSeries) SetPreviousBookNil(b bool)`
+
+ SetPreviousBookNil sets the value for PreviousBook to be an explicit nil
+
+### UnsetPreviousBook
+`func (o *OtherSeries) UnsetPreviousBook()`
+
+UnsetPreviousBook ensures that no value is present for PreviousBook, not even an explicit nil
+### GetNextBook
+
+`func (o *OtherSeries) GetNextBook() SeriesBook`
+
+GetNextBook returns the NextBook field if non-nil, zero value otherwise.
+
+### GetNextBookOk
+
+`func (o *OtherSeries) GetNextBookOk() (*SeriesBook, bool)`
+
+GetNextBookOk returns a tuple with the NextBook field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNextBook
+
+`func (o *OtherSeries) SetNextBook(v SeriesBook)`
+
+SetNextBook sets NextBook field to given value.
+
+### HasNextBook
+
+`func (o *OtherSeries) HasNextBook() bool`
+
+HasNextBook returns a boolean if a field has been set.
+
+### SetNextBookNil
+
+`func (o *OtherSeries) SetNextBookNil(b bool)`
+
+ SetNextBookNil sets the value for NextBook to be an explicit nil
+
+### UnsetNextBook
+`func (o *OtherSeries) UnsetNextBook()`
+
+UnsetNextBook ensures that no value is present for NextBook, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
