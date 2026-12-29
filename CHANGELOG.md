@@ -2,6 +2,13 @@
 
 Releases of the Go module `github.com/isbnlab/isbnlab-go`. Each version supports the ISBNLab API version given; the API's own changes are listed in its [documentation](https://www.isbnlab.com/api-information).
 
+## 0.7.0 (2026-12-29, API 2.3.0)
+
+Generated with OpenAPI Generator 7.29.0 (before: 7.14.0).
+
+- When a request is redirected to another scheme, host or port, the API token and your `DefaultHeader` values are no longer sent there. This applies to the built-in HTTP client; one you supply keeps its own redirect policy.
+- Nothing renamed or removed.
+
 ## 0.6.0 (2026-12-28, API 2.3.0)
 
 Additions only, nothing renamed or removed.

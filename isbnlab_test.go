@@ -446,3 +446,30 @@ func TestAFullResponseHasNoRestrictedFields(t *testing.T) {
 		t.Error("a nil response should have no restrictions")
 	}
 }
+
+func TestARedirectToAnotherOriginDoesNotCarryTheToken(t *testing.T) {
+	var auth, custom string
+	reached := false
+	other := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		reached, auth, custom = true, r.Header.Get("Authorization"), r.Header.Get("X-Custom")
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte("{}"))
+	}))
+	defer other.Close()
+	// The same host on another port: net/http alone would send the token along.
+	first := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, other.URL+r.URL.Path, http.StatusFound)
+	}))
+	defer first.Close()
+
+	cfg := isbnlab.NewConfiguration()
+	cfg.Servers = isbnlab.ServerConfigurations{{URL: first.URL}}
+	cfg.AddDefaultHeader("X-Custom", "secret")
+	ctx := context.WithValue(context.Background(), isbnlab.ContextAccessToken, "test-token")
+	if _, _, err := isbnlab.NewAPIClient(cfg).BooksAPI.GetBookByIsbn(ctx, "9780765302304").Execute(); err != nil {
+		t.Fatal(err)
+	}
+	if !reached || auth != "" || custom != "" {
+		t.Errorf("reached = %v, Authorization = %q, X-Custom = %q, want a request without either", reached, auth, custom)
+	}
+}

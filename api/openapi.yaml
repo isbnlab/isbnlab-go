@@ -952,28 +952,28 @@ components:
   schemas:
     Author:
       example:
+        id: 0
+        name: name
+        slug: slug
         alternativeNames:
         - alternativeNames
         - alternativeNames
-        name: name
         deathDate: 2000-01-23T04:56:07.000+00:00
-        bio: bio
-        id: 0
         birthDate: 2000-01-23T04:56:07.000+00:00
+        bio: bio
         photos:
-        - license: license
+        - url: url
           width: 6
-          credit: credit
-          url: url
-          license_url: license_url
           height: 1
-        - license: license
+          credit: credit
+          license: license
+          license_url: license_url
+        - url: url
           width: 6
-          credit: credit
-          url: url
-          license_url: license_url
           height: 1
-        slug: slug
+          credit: credit
+          license: license
+          license_url: license_url
       properties:
         id:
           nullable: true
@@ -1009,12 +1009,12 @@ components:
       type: object
     AuthorPhoto:
       example:
-        license: license
-        width: 6
-        credit: credit
         url: url
-        license_url: license_url
+        width: 6
         height: 1
+        credit: credit
+        license: license
+        license_url: license_url
       properties:
         url:
           nullable: true
@@ -1037,112 +1037,112 @@ components:
       type: object
     Book:
       example:
-        nextEdition: ""
-        imprint:
-        - name: name
-          id: 5
-          slug: slug
-        - name: name
-          id: 5
-          slug: slug
-        publishDate: 2000-01-23T04:56:07.000+00:00
-        link: link
+        id: 0
+        isbn10: isbn10
+        isbn13: isbn13
+        workId: 6
+        title: title
+        subtitle: subtitle
+        numberOfPages: 1
         description: description
+        publishers:
+        - id: 5
+          slug: slug
+          name: name
+        - id: 5
+          slug: slug
+          name: name
+        imprint:
+        - id: 5
+          slug: slug
+          name: name
+        - id: 5
+          slug: slug
+          name: name
+        publishDate: 2000-01-23T04:56:07.000+00:00
+        physicalFormat: physicalFormat
+        covers:
+        - covers
+        - covers
+        authors:
+        - id: 5
+          slug: slug
+          name: name
+        - id: 5
+          slug: slug
+          name: name
+        contributors:
+        - id: 5
+          slug: slug
+          name: name
+          role: translator
+        - id: 5
+          slug: slug
+          name: name
+          role: translator
+        subjects:
+        - id: 2
+          slug: slug
+          name: name
+          inherited: true
+        - id: 2
+          slug: slug
+          name: name
+          inherited: true
+        series: ""
+        genres:
+        - id: 5
+          slug: slug
+          name: name
+        - id: 5
+          slug: slug
+          name: name
+        otherEditions:
+        - isbn10: isbn10
+          isbn13: isbn13
+          title: title
+          slug: slug
+          published: published
+          physicalFormat: physicalFormat
+          pages: 7
+          imprint: imprint
+        - isbn10: isbn10
+          isbn13: isbn13
+          title: title
+          slug: slug
+          published: published
+          physicalFormat: physicalFormat
+          pages: 7
+          imprint: imprint
+        previousEdition: ""
+        nextEdition: ""
+        physicalDimensions: physicalDimensions
+        ratings: ""
+        language: language
+        saleStatus: saleStatus
+        excerpt: excerpt
+        reviewQuotes: reviewQuotes
         retailLinks:
         - retailer: retailer
           url: url
         - retailer: retailer
           url: url
-        language: language
-        title: title
-        physicalDimensions: physicalDimensions
-        isbnModel: ""
-        numberOfPages: 1
-        reviewQuotes: reviewQuotes
-        genres:
-        - name: name
-          id: 5
-          slug: slug
-        - name: name
-          id: 5
-          slug: slug
-        ratings: ""
-        aiSummary: aiSummary
-        publishers:
-        - name: name
-          id: 5
-          slug: slug
-        - name: name
-          id: 5
-          slug: slug
-        canonicalEditionId: 3
-        id: 0
         categories:
-        - name: name
-          id: 9
-          uri: uri
-        - name: name
-          id: 9
-          uri: uri
-        estimatedReadTime: 2
-        previousEdition: ""
-        covers:
-        - covers
-        - covers
-        subjects:
-        - inherited: true
+        - id: 9
           name: name
-          id: 2
-          slug: slug
-        - inherited: true
+          uri: uri
+        - id: 9
           name: name
-          id: 2
-          slug: slug
-        physicalFormat: physicalFormat
-        languagesCount: 4
-        saleStatus: saleStatus
+          uri: uri
+        aiSummary: aiSummary
+        canonicalEditionId: 3
         languageCode: languageCode
-        workId: 6
-        otherEditions:
-        - pages: 7
-          isbn13: isbn13
-          imprint: imprint
-          isbn10: isbn10
-          physicalFormat: physicalFormat
-          published: published
-          title: title
-          slug: slug
-        - pages: 7
-          isbn13: isbn13
-          imprint: imprint
-          isbn10: isbn10
-          physicalFormat: physicalFormat
-          published: published
-          title: title
-          slug: slug
         publishDatePrecision: year
-        series: ""
-        isbn13: isbn13
-        subtitle: subtitle
+        estimatedReadTime: 2
+        languagesCount: 4
+        link: link
+        isbnModel: ""
         otherEditionsCount: 7
-        isbn10: isbn10
-        contributors:
-        - role: translator
-          name: name
-          id: 5
-          slug: slug
-        - role: translator
-          name: name
-          id: 5
-          slug: slug
-        excerpt: excerpt
-        authors:
-        - name: name
-          id: 5
-          slug: slug
-        - name: name
-          id: 5
-          slug: slug
       properties:
         id:
           nullable: true
@@ -1318,19 +1318,19 @@ components:
       type: object
     BookCover:
       example:
-        sizes:
-        - w800: w800
-          w400: w400
-          w200: w200
-          url: url
-        - w800: w800
-          w400: w400
-          w200: w200
-          url: url
         isbn13: isbn13
         covers:
         - covers
         - covers
+        sizes:
+        - url: url
+          w200: w200
+          w400: w400
+          w800: w800
+        - url: url
+          w200: w200
+          w400: w400
+          w800: w800
       properties:
         isbn13:
           nullable: true
@@ -1348,26 +1348,26 @@ components:
       type: object
     BookEditions:
       example:
-        nextEdition: ""
         isbn13: isbn13
         otherEditions:
-        - pages: 7
+        - isbn10: isbn10
           isbn13: isbn13
-          imprint: imprint
-          isbn10: isbn10
-          physicalFormat: physicalFormat
-          published: published
           title: title
           slug: slug
-        - pages: 7
-          isbn13: isbn13
-          imprint: imprint
-          isbn10: isbn10
-          physicalFormat: physicalFormat
           published: published
+          physicalFormat: physicalFormat
+          pages: 7
+          imprint: imprint
+        - isbn10: isbn10
+          isbn13: isbn13
           title: title
           slug: slug
+          published: published
+          physicalFormat: physicalFormat
+          pages: 7
+          imprint: imprint
         previousEdition: ""
+        nextEdition: ""
       properties:
         isbn13:
           nullable: true
@@ -1388,8 +1388,8 @@ components:
       type: object
     Category:
       example:
-        name: name
         id: 9
+        name: name
         uri: uri
       properties:
         id:
@@ -1404,10 +1404,10 @@ components:
       type: object
     Contributor:
       example:
-        role: translator
-        name: name
         id: 5
         slug: slug
+        name: name
+        role: translator
       properties:
         id:
           nullable: true
@@ -1431,10 +1431,10 @@ components:
       type: object
     CoverSize:
       example:
-        w800: w800
-        w400: w400
-        w200: w200
         url: url
+        w200: w200
+        w400: w400
+        w800: w800
       properties:
         url:
           nullable: true
@@ -1451,14 +1451,14 @@ components:
       type: object
     EditionRef:
       example:
-        pages: 7
-        isbn13: isbn13
-        imprint: imprint
         isbn10: isbn10
-        physicalFormat: physicalFormat
-        published: published
+        isbn13: isbn13
         title: title
         slug: slug
+        published: published
+        physicalFormat: physicalFormat
+        pages: 7
+        imprint: imprint
       properties:
         isbn10:
           nullable: true
@@ -1487,9 +1487,9 @@ components:
       type: object
     EntityRef:
       example:
-        name: name
         id: 5
         slug: slug
+        name: name
       properties:
         id:
           nullable: true
@@ -1503,10 +1503,10 @@ components:
       type: object
     Genre:
       example:
-        editionCount: 6
+        id: 0
         bisacCode: bisacCode
         name: name
-        id: 0
+        editionCount: 6
       properties:
         id:
           nullable: true
@@ -1524,20 +1524,20 @@ components:
       type: object
     IsbnDetails:
       example:
-        prefix: prefix
-        registrationGroupName: registrationGroupName
-        isbn10Formatted: isbn10Formatted
-        ean: ean
-        isbn13Formatted: isbn13Formatted
-        isbn13: isbn13
-        publication: publication
-        isbn10: isbn10
-        asin: asin
         id: id
-        registrant: registrant
-        groupIdentifier: groupIdentifier
-        checkDigit: checkDigit
+        isbn10: isbn10
+        isbn10Formatted: isbn10Formatted
+        isbn13: isbn13
+        isbn13Formatted: isbn13Formatted
+        ean: ean
+        asin: asin
+        prefix: prefix
         registrationGroup: registrationGroup
+        registrationGroupName: registrationGroupName
+        groupIdentifier: groupIdentifier
+        registrant: registrant
+        publication: publication
+        checkDigit: checkDigit
       properties:
         id:
           nullable: true
@@ -1621,13 +1621,13 @@ components:
       type: object
     Publisher:
       example:
-        country: country
-        prefix: prefix
-        editionCount: 6
-        name: name
         id: 0
+        name: name
+        prefix: prefix
+        country: country
         url: url
         slug: slug
+        editionCount: 6
       properties:
         id:
           nullable: true
@@ -1785,12 +1785,12 @@ components:
       type: object
     Subject:
       example:
-        firstChar: firstChar
-        identifier: identifier
-        editionCount: 6
-        name: name
         id: 0
+        name: name
+        identifier: identifier
         slug: slug
+        firstChar: firstChar
+        editionCount: 6
       properties:
         id:
           nullable: true
@@ -1814,10 +1814,10 @@ components:
       type: object
     SubjectRef:
       example:
-        inherited: true
-        name: name
         id: 2
         slug: slug
+        name: name
+        inherited: true
       properties:
         id:
           nullable: true
